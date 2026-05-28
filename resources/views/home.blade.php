@@ -255,6 +255,51 @@
 </section>
 
 {{-- ============================================================
+     TESTIMONIALS SECTION
+============================================================ --}}
+@if($testimonials->isNotEmpty())
+<section class="py-20 md:py-28 bg-[#F9F8F5]">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-14">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#4F46E5] mb-3" data-aos="fade-up">Client Feedback</p>
+            <h2 class="section-heading" data-aos="fade-up" data-aos-delay="100">What Clients Say</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($testimonials as $i => $testimonial)
+            <div class="bg-white border border-[#E5E4E0] rounded-2xl p-6 flex flex-col" data-aos="fade-up" data-aos-delay="{{ $i * 80 }}">
+                {{-- Stars --}}
+                <div class="flex gap-0.5 text-amber-400 text-base mb-4">
+                    @for($s = 1; $s <= 5; $s++)
+                        <span>{{ $s <= $testimonial->rating ? '★' : '☆' }}</span>
+                    @endfor
+                </div>
+
+                {{-- Content --}}
+                <p class="text-sm text-[#444444] leading-relaxed flex-1">"{{ $testimonial->content }}"</p>
+
+                {{-- Client --}}
+                <div class="flex items-center gap-3 mt-6 pt-5 border-t border-[#E5E4E0]">
+                    <div class="w-9 h-9 rounded-full bg-[#4F46E5]/10 flex items-center justify-center text-sm font-bold text-[#4F46E5] flex-shrink-0">
+                        {{ strtoupper(substr($testimonial->name, 0, 1)) }}
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-[#111111]">{{ $testimonial->name }}</div>
+                        @if($testimonial->role || $testimonial->company)
+                            <div class="text-xs text-[#888888]">
+                                {{ collect([$testimonial->role, $testimonial->company])->filter()->implode(' @ ') }}
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- ============================================================
      CTA SECTION
 ============================================================ --}}
 <section class="py-16 md:py-20">

@@ -7,6 +7,10 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\InquiryController;
 use App\Http\Controllers\Admin\SettingController;
+<<<<<<< HEAD
+=======
+use App\Http\Controllers\Admin\TestimonialController;
+>>>>>>> a148c4f (main)
 use Illuminate\Support\Facades\Route;
 
 // Public routes
@@ -42,6 +46,18 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
         Route::delete('/{inquiry}', [InquiryController::class, 'destroy'])->name('destroy');
     });
 
+<<<<<<< HEAD
+=======
+    Route::prefix('testimonials')->name('testimonials.')->group(function () {
+        Route::get('/', [TestimonialController::class, 'index'])->name('index');
+        Route::get('/create', [TestimonialController::class, 'create'])->name('create');
+        Route::post('/', [TestimonialController::class, 'store'])->name('store');
+        Route::get('/{testimonial}/edit', [TestimonialController::class, 'edit'])->name('edit');
+        Route::put('/{testimonial}', [TestimonialController::class, 'update'])->name('update');
+        Route::delete('/{testimonial}', [TestimonialController::class, 'destroy'])->name('destroy');
+    });
+
+>>>>>>> a148c4f (main)
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
     Route::delete('/settings/logo', [SettingController::class, 'deleteLogo'])->name('settings.logo.delete');
